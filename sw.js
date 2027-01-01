@@ -1,8 +1,9 @@
-const CACHE_NAME = 'eckford-mill-v6';
+const CACHE_NAME = 'eckford-mill-v7';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
+  './js/diorama3d.js',
   './icons/favicon.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',

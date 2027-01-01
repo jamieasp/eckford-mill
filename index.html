@@ -16,6 +16,14 @@
 
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
 
   <style>
     :root {
@@ -628,6 +636,109 @@
       border: 1px dashed var(--border);
       border-radius: var(--radius);
     }
+
+    /* 3D Diorama Tab */
+    .diorama-shell {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .diorama-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-soft);
+    }
+    .diorama-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .diorama-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: clamp(380px, 60vh, 580px);
+      overflow: hidden;
+      background: #c8dcf0;
+      touch-action: none;
+    }
+    .diorama-canvas-wrap canvas {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+    }
+    .diorama-labels {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .diorama-pin {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.24rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(20, 26, 22, 0.78);
+      color: #f6f4ee;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(6px);
+      font-size: 0.7rem;
+      line-height: 1.15;
+      white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);
+      will-change: transform;
+    }
+    .diorama-pin .pin-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #f0b458;
+      flex-shrink: 0;
+    }
+    .diorama-pin .pin-text {
+      display: flex;
+      flex-direction: column;
+    }
+    .diorama-pin small {
+      font-size: 0.61rem;
+      opacity: 0.82;
+    }
+    .diorama-hint {
+      position: absolute;
+      bottom: 0.65rem;
+      left: 0.75rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(20, 26, 22, 0.62);
+      color: #fff;
+      font-size: 0.72rem;
+      backdrop-filter: blur(4px);
+      pointer-events: none;
+    }
+    .diorama-loading {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 600;
+      background: var(--bg-soft);
+      z-index: 3;
+    }
+    .diorama-loading.hidden { display: none; }
   </style>
 </head>
 <body>
@@ -679,6 +790,7 @@
     <nav class="tabs" role="tablist" aria-label="Archive sections">
       <button class="tab-btn active" role="tab" aria-selected="true" data-tab="timeline">Timeline &amp; Occupants</button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="map">Interactive Map &amp; NLS</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="diorama">3D Site Model</button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="stories">Architecture &amp; Stories</button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="sources">Sources &amp; Deep Links</button>
     </nav>
@@ -716,6 +828,35 @@
         <a class="btn-link" href="https://maps.nls.uk/roy/lowlands/" target="_blank" rel="noopener">Roy Military Survey (1747–55) ↗</a>
         <a class="btn-link" href="https://scotlandsplaces.gov.uk/digital-volumes/ordnance-survey-name-books/roxburghshire-os-name-books-1858-1860" target="_blank" rel="noopener">OS Name Books (Roxburghshire 1858–60) ↗</a>
         <a class="btn-link" href="https://portal.historicenvironment.scot/apex/f?p=1505:300:::::VIEWTYPE,VIEWREF:designation,SM13764" target="_blank" rel="noopener">HES Scheduled Monument SM13764 ↗</a>
+      </div>
+    </section>
+
+    <!-- TAB 3: 3D SITE MODEL -->
+    <section id="tab-diorama" class="tab-panel" role="tabpanel">
+      <div class="note-banner">
+        <strong>Evidence discipline note:</strong> This is a stylized <strong>interactive architectural massing diorama</strong> built from the July 2018 aerial drone layout at <code>55.5359887, -2.4496595</code> — <em>not</em> a photogrammetry scan. Exact historic elevations, wheel pit, and mill lade geometry remain open to confirm against <strong>NRS <code>RHP9714/30</code> (1851)</strong> and the OS 25-inch map.
+      </div>
+      <div class="diorama-shell" id="diorama-root">
+        <div class="diorama-toolbar">
+          <div class="diorama-group" role="group" aria-label="Camera views">
+            <button class="chip active" type="button" data-preset="overview">Overview</button>
+            <button class="chip" type="button" data-preset="topdown">Top-Down Plan</button>
+            <button class="chip" type="button" data-preset="courtyard">Courtyard &amp; Dormers</button>
+            <button class="chip" type="button" data-preset="river">Kale Water View</button>
+          </div>
+          <div class="diorama-group" role="group" aria-label="Lighting and display">
+            <button class="chip" type="button" data-mood="day">Daylight</button>
+            <button class="chip" type="button" data-mood="golden">Golden Hour</button>
+            <button class="chip" type="button" data-mood="dusk">Dusk</button>
+            <button class="chip active" type="button" id="toggle-3d-labels">Labels</button>
+            <button class="chip" type="button" id="toggle-3d-rotate">Auto-Rotate</button>
+          </div>
+        </div>
+        <div class="diorama-canvas-wrap">
+          <div class="diorama-loading" id="diorama-loading">Loading interactive 3D diorama…</div>
+          <div class="diorama-labels"></div>
+          <div class="diorama-hint">Drag to orbit · Scroll / pinch to zoom · Right-drag to pan</div>
+        </div>
       </div>
     </section>
 
@@ -1310,6 +1451,20 @@
         });
         if (target === 'map') {
           setTimeout(initMap, 80);
+        } else if (target === 'diorama') {
+          const root = document.getElementById('diorama-root');
+          const loader = document.getElementById('diorama-loading');
+          if (root && root.dataset.initialized !== 'true') {
+            import('./js/diorama3d.js')
+              .then(({ initDiorama3D }) => {
+                initDiorama3D(root);
+                if (loader) loader.classList.add('hidden');
+              })
+              .catch(err => {
+                console.error('3D diorama load error:', err);
+                if (loader) loader.textContent = 'Could not load 3D scene (check internet connection or WebGL support).';
+              });
+          }
         }
       });
     });
