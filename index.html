@@ -651,10 +651,10 @@
 
   <main class="container">
     <section class="hero">
-      <div class="hero-eyebrow">Biography of a House &amp; Mill · Wave 1 Research</div>
+      <div class="hero-eyebrow">Biography of a House &amp; Mill · Wave 2 Research</div>
       <h1>Eckford Mill &amp; Mill Cottage</h1>
       <p>
-        A strictly primary-source archive tracing the water-powered mill and cottage beside the Kale Water in Eckford parish, Roxburghshire — from prehistoric cropmarks and 18th-century Buccleuch barony plans to 19th-century census households, architectural plans, and modern conversion.
+        A strictly primary-source archive tracing the water-powered mill and cottage beside the Kale Water in Eckford parish, Roxburghshire — anchored by <strong>William Hart, Miller</strong> (confirmed 1841, 1851, 1861 &amp; 1886–89), three complete census snapshots of the 4–5 household mill hamlet, 1851 architectural plans, and nearby Kale Valley monuments.
       </p>
       <div class="stats-row">
         <div class="stat-card">
@@ -845,10 +845,13 @@
         sourceLabel: 'Scottish Cave & Mine Database #309 · Canmore ID 58229',
         sourceUrl: 'https://registry.gsg.org.uk/sr/sitedetails.php?id=309',
         detail: `
-          <p>Documented in RCAHMS <em>Inventory of Roxburghshire</em> (1956, p. 134, No. 223), Canmore ID <code>58229</code>, and the Scottish Cave &amp; Mine Database (<code>NT 72012 27083</code>, <code>55.53666, -2.44501</code>).</p>
+          <p>Documented in RCAHMS <em>Inventory of Roxburghshire</em> (1956, p. 134, No. 223), Canmore ID <code>58229</code>, the <em>New Statistical Account</em> (1845, Vol. III, pp. 226–227), and the Scottish Cave &amp; Mine Database (<code>NT 72012 27083</code>, <code>55.53666, -2.44501</code>).</p>
           <ul>
-            <li>Cut into vertical red sandstone cliffs facing SE, rising ~50 ft above the Kale Water.</li>
-            <li>Locally remembered as hiding-places of <strong>Covenanters</strong> during the 17th-century persecution (and older Border reiver/cattle-thief lore).</li>
+            <li><strong>Two tiers, 7 main chambers</strong> (plus traces of 4 more lost to landslips; 11 database entries total), cut into the SE-facing red sandstone cliff ~50 ft above the Kale Water.</li>
+            <li><strong>Upper tier (3 single-cell caves):</strong> SW (15×9 ft), central (11.5×9×7.75 ft — <em>original toolmarks &amp; 5-in floor hearth pit</em>), NE (18×9×6.5 ft, rounded roof).</li>
+            <li><strong>Lower tier (4 caves, 5 ft below):</strong> includes two linked by a wall gap and a 21×8 ft NE cave with a 12×10 ft side cell.</li>
+            <li><strong>c. 1958 excavation:</strong> Caver Jim Salvona (1960) noted a 5-ft trench cut in Chamber 1’s floor by an experienced party.</li>
+            <li><strong>Use &amp; lore:</strong> Remembered as 17th-century <strong>Covenanter</strong> refuges opposite Haughhead Kip, though similar Border cliff caves (Habbie Kerr’s, Lintalee) likely originated much earlier.</li>
           </ul>
         `
       },
@@ -930,30 +933,82 @@
         `
       },
       {
+        id: 'census-1841',
+        year: '6 Jun 1841',
+        sortYear: 1841,
+        status: 'confirmed',
+        category: 'Census Hamlet (5 Households)',
+        title: '1841 Census — William Hart & 5 Households at "Eckford mill"',
+        summary: 'Complete 1841 snapshot: William Hart (30, Miller) & Elisabeth Hart, plus the Shiel, Nichol, Wood, and Murdie households.',
+        sourceLabel: 'Scottish Indexes · 1841 Census #78701045–78701049',
+        sourceUrl: 'https://www.scottishindexes.com/41transcript.aspx?houseid=78701049',
+        detail: `
+          <p><strong>Source:</strong> 1841 Scotland Census, Roxburghshire, Parish of Eckford, Enumeration Book 1, pp. 9–10. <em>(Bounded by Grahamslaw and Mosstower.)</em> Note: 1841 rounds adult ages down to the nearest 5 years.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>House ID</th><th>Household Members (Ages, Occupations, Birth)</th></tr></thead>
+              <tbody>
+                <tr><td><code>78701045</code></td><td><strong>John Shiel</strong> (30, Lab.), Margaret (20), John (3), Jane (1), Jane Rae (15, FS) — all b. Roxburghshire</td></tr>
+                <tr><td><code>78701046</code></td><td><strong>Margaret Nichol</strong> (77, Pauper), <strong>Helen Nichol</strong> (40, Bondager/Ag. Lab.) — b. Roxburghshire</td></tr>
+                <tr><td><code>78701047</code></td><td><strong>John Wood</strong> (45, Ag. Lab.), Jane (50), Mary (15, Bondager/Ag. Lab.) — b. Roxburghshire</td></tr>
+                <tr><td><code>78701048</code></td><td><strong>Mary Murdie</strong> (35, Bondager), Christian Black/Murdie (10), Hannah Murdie (40, Bondager), Robert Rutherford/Murdie (10)</td></tr>
+                <tr><td><code>78701049</code></td><td><strong>William Hart</strong> (30, <strong>Miller</strong>), <strong>Elisabeth Hart</strong> (25), Jane Notman (15, FS) — b. Roxburghshire</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `
+      },
+      {
         id: 'census-1851',
         year: '30 Mar 1851',
         sortYear: 1851.2,
         status: 'confirmed',
-        category: 'Census Household',
-        title: '1851 Census — Thomas Bennet Household at "Eckford mill"',
-        summary: 'First confirmed named household at Eckford mill: Thomas Bennet (56, Agricultural Labourer), wife Margaret (55), and daughter Euphemia (23).',
-        sourceLabel: 'Scottish Indexes · 1851 Census Transcript #78701047',
-        sourceUrl: 'https://scottishindexes.co.uk/51transcript.aspx?houseid=78701047',
+        category: 'Census Hamlet (5 Households)',
+        title: '1851 Census — All 5 Households at "Eckford mill"',
+        summary: 'Schedules 46–50: William Hart (43, Miller), Thomas Bennet (56, Ag. Lab.), Margaret Nichol (88, Pauper), James Jaffray (36), and John Shiel (41).',
+        sourceLabel: 'Scottish Indexes · 1851 Census #78701046–78701050',
+        sourceUrl: 'https://www.scottishindexes.com/51transcript.aspx?houseid=78701046',
         detail: `
-          <p><strong>Source citation:</strong> 1851 Scotland Census, County Roxburghshire, Parish of Eckford, Enumeration Book 1, Page 12, Schedule 47 — Address: <em>Eckford mill</em>.</p>
+          <p><strong>Source:</strong> 1851 Scotland Census, Roxburghshire, Parish of Eckford, Enumeration Book 1, pp. 12–13, Schedules 46–50. <em>(Bounded by Mosstower Cottages Sch. 45 and Easter Wooden Sch. 51.)</em></p>
           <div class="table-wrap">
             <table>
-              <thead>
-                <tr><th>Name</th><th>Rel.</th><th>Cond.</th><th>Age</th><th>Occupation</th><th>Birthplace</th></tr>
-              </thead>
+              <thead><tr><th>Sch.</th><th>Household</th><th>Key Details</th></tr></thead>
               <tbody>
-                <tr><td><strong>Thomas Bennet</strong></td><td>Head</td><td>Married</td><td>56</td><td>Agricultural Labourer</td><td>Kelso, Roxburghshire</td></tr>
-                <tr><td><strong>Margaret Bennet</strong></td><td>Wife</td><td>Married</td><td>55</td><td>—</td><td>Edinburgh, Midlothian</td></tr>
-                <tr><td><strong>Euphemia Bennet</strong></td><td>Daughter</td><td>Unmarried</td><td>23</td><td>Agricultural Labourer</td><td>Gateshead, Durham</td></tr>
+                <tr><td><strong>46</strong></td><td><strong>William Hart</strong> (43, <strong>Miller</strong>)</td><td>Wife Elisabeth (33), both b. Southdean; Jess Hall (26, Serv., b. Denholm)</td></tr>
+                <tr><td><strong>47</strong></td><td><strong>Thomas Bennet</strong> (56, Ag. Lab.)</td><td>b. Kelso; wife Margaret (55, b. Edinburgh); daughter Euphemia (23, b. Gateshead)</td></tr>
+                <tr><td><strong>48</strong></td><td><strong>Margaret Nichol</strong> (88, Widow, Pauper)</td><td>b. Jedburgh; daughter Helen (52, Ag. Lab., Deaf &amp; Dumb, b. Oxnam) — <em>still here from 1841!</em></td></tr>
+                <tr><td><strong>49</strong></td><td><strong>James Jaffray</strong> (36, Ag. Lab.)</td><td>b. Sprouston; mother Isabella (61, b. Eckford); George (34), Margaret (29), William (27)</td></tr>
+                <tr><td><strong>50</strong></td><td><strong>John Shiel</strong> (41, Ag. Lab.)</td><td>b. Eckford; wife Margaret (33, b. Yetholm); John (13), Jane (11), Alexander (8), Mary Wilson (28) — <em>still here from 1841!</em></td></tr>
               </tbody>
             </table>
           </div>
-          <p style="margin-top:0.65rem"><strong>Important clue:</strong> Because Thomas Bennet is an <em>agricultural labourer</em> rather than a miller, this may be the mill cottage household while the adjacent schedule (46 or 48) holds the working miller — check on FamilySearch or ScotlandsPeople!</p>
+          <p style="margin-top:0.65rem"><strong>Key insight:</strong> Two families — the <strong>Nichols</strong> and the <strong>Shiels</strong> — lived alongside <strong>William Hart</strong> for over a decade (1841–1851).</p>
+        `
+      },
+      {
+        id: 'census-1861',
+        year: '7 Apr 1861',
+        sortYear: 1861,
+        status: 'confirmed',
+        category: 'Census Hamlet (4 Households)',
+        title: '1861 Census — 4 Households & Room Counts at "Eckford Mill"',
+        summary: 'First census with room counts: William Hart (Miller) & Robert Scott each in 4-room dwellings; John Mills & Christian Haliday in 1-room cottages.',
+        sourceLabel: 'Scottish Indexes · 1861 Census #787101025–787101028',
+        sourceUrl: 'https://www.scottishindexes.com/61transcript.aspx?houseid=787101026',
+        detail: `
+          <p><strong>Source:</strong> 1861 Scotland Census, Roxburghshire, Parish of Eckford, Enumeration Book 1, p. 5, Schedules 25–28. <em>(Bounded by Mosstower Sch. 24 and Haugh-head Sch. 29.)</em></p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Sch.</th><th>Rooms</th><th>Household</th><th>Key Details</th></tr></thead>
+              <tbody>
+                <tr><td><strong>25</strong></td><td>4</td><td><strong>Robert Scott</strong> (38, Ag. Lab.)</td><td>Wife Helen (36); twins Andrew &amp; William (8), Margaret (6), Thomas (4)</td></tr>
+                <tr><td><strong>26</strong></td><td>4</td><td><strong>William Hart</strong> (56, <strong>Miller</strong>)</td><td>b. Ashkirk (vs Southdean in 1851); wife Elisabeth (46, b. Southdean)</td></tr>
+                <tr><td><strong>27</strong></td><td>1</td><td><strong>John Mills</strong> (86, Widower, Pauper)</td><td>b. Linton; daughter Isabella (60, Ag. Lab.), granddau. Margaret (28, Farm Serv.)</td></tr>
+                <tr><td><strong>28</strong></td><td>1</td><td><strong>Christian Haliday</strong> (30, Farm Serv.)</td><td>b. Eckford; daughter Mary (5); sister Elisabeth (20, Farm Serv.)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-top:0.65rem"><strong>Note on "Sawmill Cottages":</strong> In 1861, a separate address called <em>Sawmill Cottages</em> appears in Book 3 (Sch. 29–30) near Caverton Hillhead / Bowmont Forest — distinct from Eckford Mill.</p>
         `
       },
       {

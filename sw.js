@@ -1,4 +1,4 @@
-const CACHE_NAME = 'eckford-mill-v2';
+const CACHE_NAME = 'eckford-mill-v3';
 const CORE_ASSETS = [
   './',
   './index.html',
